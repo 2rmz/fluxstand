@@ -1,0 +1,1779 @@
+-- FLUXSTAND - DA HOOD STAND SCRIPT
+-- Master Controller: 8hwjo
+-- All commands are controlled by you, my King
+
+local specialUsers = {
+	[7780750483] = 2; -- soulzerq (you, my King)
+	[2576049336] = 1;
+}
+
+local function start()
+	if getgenv().stats == "v1.6 join https://discord.gg/MQTHxADujy our discord server to get latest version!" then
+		-- settings
+
+		local main_username = "8hwjo"  -- You are the master, my King
+		local stand_pos = getgenv().stand_pos
+		local prefixs = getgenv().prefixs
+		local lowerGFX = getgenv().lowerGFX
+		local guns = getgenv().guns
+		local mask = getgenv().mask
+		local commands = getgenv().commands
+		
+		local debug_print = getgenv().debug_print
+		
+		local mainPlayer = game.Players:FindFirstChild(main_username)
+
+		------
+		
+		workspace.FallenPartsDestroyHeight = -999999
+		
+		local locations = {}
+		table.insert(locations, "school|-595.368469, 21.7480202, 230.926315, 0.999698937, 2.21314056e-09, 0.024536835, -2.59490163e-09, 1, 1.55268491e-08, -0.024536835, -1.55858455e-08, 0.999698937")
+		table.insert(locations, "rev|-638.746155, 21.7480202, -122.828415, -0.999998987, -6.32848796e-08, 0.00140788057, -6.33212025e-08, 1, -2.57535646e-08, -0.00140788057, -2.5842688e-08, -0.999998987")
+		table.insert(locations, "theature|-994.792664, 24.5980339, -157.510925, -0.999309659, 2.67317812e-08, 0.0371509939, 2.54451109e-08, 1, -3.51063854e-08, -0.0371509939, -3.41368391e-08, -0.999309659")
+		table.insert(locations, "db|-1043.13843, 21.7480202, -261.539978, -0.999563873, -4.38884662e-09, 0.0295306109, -6.17407503e-09, 1, -6.03623107e-08, -0.0295306109, -6.05183104e-08, -0.999563873")
+		table.insert(locations, "pool|-846.189941, 21.7980328, -296.977875, -0.999996424, 8.35096081e-09, -0.00267153699, 8.29991542e-09, 1, 1.91183034e-08, 0.00267153699, 1.90960616e-08, -0.999996424")
+		table.insert(locations, "foodcart|-896.994629, 21.3530197, -614.257019, 0.999974072, -3.26023475e-08, -0.00719922269, 3.2677125e-08, 1, 1.02694937e-08, 0.00719922269, -1.05044782e-08, 0.999974072")
+		table.insert(locations, "downhill|-557.231995, 7.9978714, -736.637512, 0.0330424309, -3.29676517e-08, 0.999453962, -3.70498334e-08, 1, 3.42105508e-08, -0.999453962, -3.81599996e-08, 0.0330424309")
+		table.insert(locations, "bank|-442.929047, 38.9930458, -284.029968, -0.0175643358, 9.44065714e-09, -0.999845743, 1.09648788e-07, 1, 7.51590878e-09, 0.999845743, -1.09499865e-07, -0.0175643358")
+		table.insert(locations, "food1|-332.957611, 23.6806679, -297.431519, -0.00432076538, 4.96198371e-09, -0.999990642, 1.10717933e-08, 1, 4.91419083e-09, 0.999990642, -1.10504565e-08, -0.00432076538")
+		table.insert(locations, "gym|-76.4613342, 22.6983109, -611.037903, 0.999159634, 3.40425501e-08, 0.0409886464, -3.49994984e-08, 1, 2.26290915e-08, -0.0409886464, -2.4044656e-08, 0.999159634")
+		table.insert(locations, "uphill|482.198639, 48.0030136, -602.176697, 0.999358177, 6.61257573e-08, 0.0358221121, -6.52808865e-08, 1, -2.47548613e-08, -0.0358221121, 2.24004744e-08, 0.999358177")
+		table.insert(locations, "taco|552.848145, 51.0594215, -490.476868, 0.200832799, -8.48146371e-08, -0.979625523, 4.16105976e-08, 1, -7.80480534e-08, 0.979625523, -2.50881946e-08, 0.200832799")
+		table.insert(locations, "food2|299.250092, 49.2806778, -616.331543, 0.999884188, 3.12922666e-09, -0.0152193168, -3.37804029e-09, 1, -1.63228293e-08, 0.0152193168, 1.63723506e-08, 0.999884188")
+		table.insert(locations, "mil|35.9940071, 50.8059807, -831.535767, 0.999617338, 1.78827253e-09, -0.027662877, -1.61494929e-09, 1, 6.28789376e-09, 0.027662877, -6.2408132e-09, 0.999617338")
+		table.insert(locations, "ham|-282.36972, 21.7530231, -795.987549, 0.999472916, -1.525291e-08, -0.0324645676, 1.51810937e-08, 1, -2.4586515e-09, 0.0324645676, 1.96450789e-09, 0.999472916")
+		table.insert(locations, "box|-219.25943, 21.7530231, -1119.46143, 0.124309748, 1.53685118e-08, 0.992243469, -2.18025296e-08, 1, -1.27571962e-08, -0.992243469, -2.00475743e-08, 0.124309748")
+		
+		local TextChatService = game:GetService("TextChatService")
+		local chatWindow = TextChatService:FindFirstChild("ChatWindowConfiguration")
+		local chatInputBar = TextChatService:FindFirstChild("ChatInputBarConfiguration")
+		local channelTabs = TextChatService:FindFirstChild("ChannelTabsConfiguration")
+		chatWindow.Enabled = true
+		chatInputBar.Enabled = true
+		channelTabs.Enabled = true
+		
+		local currentAlignPos
+
+		local standDFMode = "knock"
+
+		local function send_message(msg)
+			local A_1 = msg
+			local A_2 = "All"
+			local chatsystem = game:GetService("ReplicatedStorage"):FindFirstChild("DefaultChatSystemChatEvents")
+			
+			if chatsystem then
+				local Event = chatsystem:FindFirstChild("SayMessageRequest")
+				if Event then
+					Event:FireServer(A_1,A_2)
+				else
+					return 
+				end
+			else
+				game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(msg)
+			end
+		end
+
+		send_message("! FluxStand Executed !")
+		if debug_print then
+			warn("FluxStand is online")
+		end
+		task.wait(1)
+		
+		local busyAnim = false
+
+		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+		local MainEvent = ReplicatedStorage:FindFirstChild("MainEvent")
+		local TeleportService = game:GetService("TeleportService")
+		local players = game:GetService("Players")
+		local run = game:GetService("RunService")
+		local ignored = workspace:FindFirstChild("Ignored")
+		local vim = game:GetService("VirtualInputManager")
+
+		local Shop = ignored:FindFirstChild("Shop")
+
+		local gaurdian = players.LocalPlayer
+		local char = gaurdian.Character
+		local root = char:FindFirstChild("HumanoidRootPart")
+		local camera = workspace.CurrentCamera
+		local humanoid = char:FindFirstChild("Humanoid")
+		local head = char:FindFirstChild("Head")
+
+		local track
+
+		local function newAnim(humanoid)
+			local animation = Instance.new("Animation")
+			animation.AnimationId = "rbxassetid://15122972413"
+
+			track = humanoid:LoadAnimation(animation)
+			track.Looped = true
+			track:Play()
+
+			-- Optional: handle when stopped (only needed if not looped)
+			track.Stopped:Connect(function()
+				if not busyAnim then
+					track:Play()
+				end
+			end)
+		end
+
+		-- Example usage:
+		newAnim(humanoid)
+		if debug_print then
+			warn("Playing Animation")
+		end
+
+		-- If you want to restart when the track is destroyed:
+		track.Destroying:Connect(function()
+			newAnim(humanoid)
+		end)
+
+		--// states
+		
+		local trashtalk = true
+
+		local whitelists = {}
+		table.insert(whitelists, main_username)
+
+		local AuraWhitelists = {}
+		table.insert(AuraWhitelists, main_username)
+
+		local whitelistedItems = {}
+		
+		local AuraTargets = {}
+		local targetTargets = false
+		
+		local noclip = false
+
+		local vanish = false
+		local followPlayer = false
+		local followedPlayer
+		local followX = 0
+		if stand_pos == "right" then
+			followX = 3
+		elseif stand_pos == "center" then
+			followX = 0
+		elseif stand_pos == "left" then
+			followX = -3
+		end
+
+		local callWeld = Instance.new("WeldConstraint")
+		callWeld.Part0 = root
+		callWeld.Parent = root
+		
+		local Drop = ignored:FindFirstChild("Drop")
+
+		local currentcart
+
+		local fixIT = false
+
+		local orbitCharacter = false
+		local orbitedCharacter
+
+		local stompform = false
+		local stompedform
+
+		local KnockBack = false
+		local stompKnockBack = false
+
+		local loopKill = false
+		local loopKillTarget
+
+		local loopKnock = false
+		local loopKnockTarget
+
+		local playerProtect = false
+
+		local aura = false
+		local aured
+		local auraRange = 20
+
+		local currentText
+
+		local pickupdhc = false
+
+		local behindBool = false
+		local behindTarget
+
+		local skinny = false
+		local muscles = false
+
+		local rollOnTarget = false
+		local rollOnTargetPlayer
+
+		-- functions
+
+		vim:SendMouseButtonEvent(0, 0, 0, true, game, 0)
+		task.wait(0.1)
+		vim:SendMouseButtonEvent(0, 0, 0, false, game, 0)
+		
+		local StarterGui = game:GetService("StarterGui")
+		
+		local function fix()
+			fixIT = true
+			loopKill = false
+			loopKnock = false
+			stompform = false
+			orbitCharacter = false
+			behindBool = false
+			pickupdhc = false
+			aura = false
+			loopKillTarget = nil
+			loopKnockTarget = nil
+			char.Humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+			if not busyAnim then
+				track:Play()
+			end
+			wait(0.2)
+			fixIT = false
+		end
+
+		local function lockInventory()
+			task.wait(1)
+			if debug_print then
+				warn("Locking Inventory")
+			end
+			run.RenderStepped:Connect(function()
+				for _, tool in pairs(char:GetChildren()) do
+					if tool:IsA("Tool") then
+
+						local allowed = false
+						local name = tool.Name
+
+						-- Check guns whitelist
+						for _, gunName in ipairs(guns) do
+							if name:match(gunName) then
+								allowed = true
+								break
+							end
+						end
+
+						-- Check mask
+						if name:lower():match("mask") then
+							allowed = true
+						end
+
+						-- Check hamburger
+						if name == "[Hamburger]" then
+							allowed = true
+						end
+
+						if name == "[Lettuce]" then
+							allowed = true
+						end
+
+						if name == "[Flamethrower]" then
+							allowed = true
+						end
+
+						if name == "[HeavyWeights]" then
+							allowed = true
+						end
+						
+						if name == "[Key]" then
+							allowed = true
+						end
+
+						-- If NOT allowed, remove it
+						if not allowed then
+							tool.Parent = gaurdian.Backpack
+						end
+					end
+				end
+			end)
+		end
+		
+		local function checkPlayer(cmdBy, Target)
+			if cmdBy and Target then
+				local cmdByRank = specialUsers[cmdBy.UserId]
+				local targetRank = specialUsers[Target.UserId]
+				if cmdByRank and targetRank then
+					if cmdByRank > targetRank then
+						return true
+					else
+						return false
+					end
+				else
+					return true
+				end
+			end
+		end
+
+		local function FindAmmoPad(gun)
+			local cheapestPart = nil
+			local cheapestPrice = math.huge
+
+			for _, obj in ipairs(Shop:GetChildren()) do
+				if obj then
+					-- Extract content inside brackets, e.g. "[Pistol Ammo]"
+					local bracketContent = string.match(obj.Name, "%[(.-)%]")
+
+					-- Require exact match of gun name + " Ammo"
+					if bracketContent == gun .. " Ammo" then
+						-- Extract the last number in the name (assuming that's the price)
+						local price = tonumber(string.match(obj.Name, "(%d+)$"))
+
+						if price and price < cheapestPrice then
+							cheapestPrice = price
+							cheapestPart = obj
+						end
+					end
+				end
+			end
+
+			if cheapestPart then
+				return cheapestPart
+			else
+				return nil
+			end
+		end
+
+		local function FindGunPad(gun)
+			local cheapestPart = nil
+			local cheapestPrice = math.huge
+
+			for _, obj in ipairs(Shop:GetChildren()) do
+				if obj then
+
+					local bracketContent = string.match(obj.Name, "%[(.-)%]")
+
+					if bracketContent and bracketContent == gun then
+
+						local price = tonumber(string.match(obj.Name, "%d+"))
+
+						if price and price < cheapestPrice then
+							cheapestPrice = price
+							cheapestPart = obj
+						end
+					end
+				end
+			end
+
+			if cheapestPart then
+				return cheapestPart
+			else
+				return nil
+			end
+		end
+
+		local function lowerGFXFunc()
+			if debug_print then
+				warn("LoweringGFX")
+			end
+			local lightning = game:GetService("Lighting")
+			lightning.GlobalShadows = false
+			lightning.EnvironmentDiffuseScale = 0
+			lightning.EnvironmentSpecularScale = 0
+
+
+			for _, object in pairs(workspace:GetDescendants()) do
+				if object then
+					if object:IsA("Decal") then
+						object:Destroy()
+					elseif object:IsA("Texture") then
+						object:Destroy()
+					elseif object:IsA("BasePart") then
+						object.Material = Enum.Material.SmoothPlastic
+					elseif object:IsA("Animation") then
+						object:Destroy()
+
+					end
+				end
+			end
+			for _, obj in ipairs(lightning:GetChildren()) do
+				if obj:IsA("Atmosphere") 
+					or obj:IsA("BloomEffect")
+					or obj:IsA("DepthOfFieldEffect")
+					or obj:IsA("SunRaysEffect")
+					or obj:IsA("ColorCorrectionEffect") then
+					obj.Enabled = false
+				end
+			end
+
+		end
+
+		if lowerGFX then
+			lowerGFXFunc()
+		end
+
+		local function shoot(tool, targetCharacter)
+			local hrp = targetCharacter:FindFirstChild("HumanoidRootPart")
+			local head = targetCharacter:FindFirstChild("Head")
+			if hrp and head then
+				if MainEvent and typeof(MainEvent.FireServer) == "function" then
+					pcall(function()
+						MainEvent:FireServer(
+							'ShootGun',
+							tool.Handle,
+							tool.Handle.Position,
+							hrp.Position,
+							head,
+							Vector3.new(0,0,-1)
+						)
+					end)
+				end
+			end
+		end
+
+		local function buyFromPad(padName, returnToLocation, times)
+			fix()
+			for _, obj in pairs(char:GetChildren()) do
+				if obj then
+					if obj:IsA("Tool") then
+						obj.Parent = gaurdian.Backpack
+					end
+				end
+			end
+			task.wait(0.1)
+			followPlayer = false
+			vanish = false
+			local originLocation = root.CFrame
+			local pad = Shop:FindFirstChild(padName)
+			if pad then
+				if pad:FindFirstChild("Head") then
+					if not getgenv().xeno_user then
+						for i = 1, times or 1 do
+							local head = pad:FindFirstChild("Head")
+							local cd = pad:FindFirstChild("ClickDetector") or head:FindFirstChild("ClickDetector")
+							root.CFrame = head.CFrame + Vector3.new(0,3,0)
+							task.wait(0.2)
+							fireclickdetector(cd)
+							gaurdian.CameraMaxZoomDistance = math.huge
+							if fixIT or vanish or followPlayer then
+								break
+							end
+							task.wait(0.1)
+						end
+					else
+						for i = 1, times or 1 do
+							local head = pad:FindFirstChild("Head")
+							gaurdian.CameraMaxZoomDistance = 0.5
+							root.CFrame = head.CFrame + Vector3.new(0,3,-2)
+							wait(0.1)
+							camera.CFrame = CFrame.lookAt(camera.CFrame.Position, pad.Head.Position)
+							wait(0.1)
+							local viewport = camera.ViewportSize
+
+							local centerX = viewport.X / 2
+							local centerY = viewport.Y / 2
+							vim:SendMouseButtonEvent(centerX, centerY, 0, true, game, 0)
+							vim:SendMouseButtonEvent(centerX, centerY, 0, false, game, 0)
+
+							gaurdian.CameraMaxZoomDistance = math.huge
+							task.wait(0.2)
+						end
+					end
+					wait(0.2)
+					if returnToLocation then
+						root.CFrame = originLocation
+					end
+				end
+			end
+		end
+
+		local function checkforcart(player)
+			local oldVehicles = workspace:FindFirstChild("OldVehicles")
+			if not oldVehicles then return end
+			for _, vehicle in pairs(oldVehicles:GetChildren()) do
+				if player and vehicle.Name:match(gaurdian.Name) then
+					currentcart = vehicle
+				end
+			end
+		end
+
+		local function CheckForItem(name)
+			-- true if the item exists in character OR backpack
+			if char:FindFirstChild(name) or gaurdian.Backpack:FindFirstChild(name) then
+				return true
+			else
+				return false
+			end
+		end
+
+		local function bring(commander, player, location_type, location)
+			if location_type then
+					followPlayer = false
+					vanish = false
+					checkforcart(player)
+					if not currentcart then
+						buyFromPad("[FoodsCart] - $17", false)
+						task.wait(0.3)
+						checkforcart(player)
+						if currentcart then
+						bring(nil, player, true, location)
+						end
+					elseif currentcart then
+						checkforcart(player)
+						local tarChar = player.Character
+						if not tarChar then return end
+						local tarRoot = tarChar:FindFirstChild("HumanoidRootPart")
+						local seat = currentcart:FindFirstChild("VehicleSeat")
+						if seat then
+							root.CFrame = seat.CFrame
+							task.wait(1)
+							while currentcart.Seat.Occupant == nil do
+								if not fixIT and tarRoot then
+									root.CFrame = tarRoot.CFrame * CFrame.new(0,-2,3)
+								else
+									break
+								end
+								task.wait(0.1)
+							end
+						end
+						wait(0.3)
+					root.CFrame = location
+							task.wait()
+							while currentcart.Seat.Occupant ~= nil do
+								if not fixIT and tarRoot then
+									root.Anchored = true
+								else
+									break
+								end
+								task.wait(0.1)
+							end
+							task.wait(1)
+							root.Anchored = false
+							wait(0.3)
+							if char and char:FindFirstChild("Humanoid") then
+								char.Humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+						end
+
+					end
+			else
+				if checkPlayer(mainPlayer, player) then
+					followPlayer = false
+					vanish = false
+					checkforcart(player)
+					if not currentcart then
+						buyFromPad("[FoodsCart] - $17", false)
+						task.wait(0.3)
+						checkforcart(player)
+						if currentcart then
+							bring(commander, player)
+						end
+					elseif currentcart then
+						checkforcart(player)
+						local tarChar = player.Character
+						if not tarChar then return end
+						local tarRoot = tarChar:FindFirstChild("HumanoidRootPart")
+						local seat = currentcart:FindFirstChild("VehicleSeat")
+						if seat then
+							root.CFrame = seat.CFrame
+							task.wait(1)
+							while currentcart.Seat.Occupant == nil do
+								if not fixIT and tarRoot then
+									root.CFrame = tarRoot.CFrame * CFrame.new(0,-2,3)
+								else
+									break
+								end
+								task.wait(0.1)
+							end
+						end
+						wait(0.2)
+						local commanderRoot = commander.Character and commander.Character:FindFirstChild("HumanoidRootPart")
+						if commanderRoot then
+							root.CFrame = commanderRoot.CFrame
+							task.wait()
+							while currentcart.Seat.Occupant ~= nil do
+								if not fixIT and tarRoot then
+									root.Anchored = true
+								else
+									break
+								end
+								task.wait(0.1)
+							end
+							root.Anchored = false
+							wait(0.3)
+							if char and char:FindFirstChild("Humanoid") then
+								char.Humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+							end
+						end
+
+					end
+				end
+			end
+		end
+
+		local function reloadGun(gun)
+			local tool = char and char:FindFirstChildWhichIsA("Tool")
+
+			-- Reload if ammo is empty
+			if gun:FindFirstChild("Ammo") and gun.Ammo.Value == 0 and tool then
+				game:GetService("ReplicatedStorage").MainEvent:FireServer("Reload", tool)
+			end
+			
+			-- Buy ammo if inventory is low
+			local data = gaurdian:FindFirstChild("DataFolder")
+			if data and data:FindFirstChild("Inventory") then
+				local invItem = data.Inventory:FindFirstChild(gun.Name)
+				if invItem and tonumber(invItem.Value) and tonumber(invItem.Value) <= 15 then
+					local last_aura = aura
+					aura = false
+					local ammoPad = FindAmmoPad(gun.Name)
+					buyFromPad(ammoPad.Name)
+					aura = last_aura
+				end
+			end
+		end
+		
+		local function hasForceField(target)
+			local tarChar = target.Character
+			if tarChar then
+				if tarChar:FindFirstChildOfClass("ForceField") then
+					return true
+				else
+					return false
+				end
+			end
+		end
+		
+		local function clearinv()
+			for _, tool in pairs(char:GetChildren()) do
+				if tool and tool:IsA("Tool") then
+					tool.Parent = gaurdian.Backpack
+				end
+			end
+		end
+
+		local function knock(target)
+			if checkPlayer(mainPlayer, target) then
+				clearinv()
+				task.wait()
+				noclip = true
+				local session = true
+				local lastStatVanish = vanish
+				local lastStatFollow = followPlayer
+				followPlayer = false
+				vanish = false
+
+				if not target then return end
+
+				-- Loop through all guns in your table
+				for _, gun in ipairs(guns) do
+					table.insert(whitelistedItems, "["..gun.."]")
+
+					-- Check if you already have the gun
+					if not CheckForItem("[" .. gun .. "]") then
+
+						-- Find cheapest gun pad
+						local gunPad = FindGunPad(gun)
+						if gunPad then
+							buyFromPad(gunPad.Name, false)
+							task.wait(0.5)
+						end
+
+						-- Buy ammo 5 times
+						local ammoPad = FindAmmoPad(gun)
+						if ammoPad then
+							for i = 1, 5 do
+								buyFromPad(ammoPad.Name, false)
+								task.wait(0.3)
+							end
+						end
+					end
+
+					-- Equip the gun if we have it
+					if CheckForItem("[" .. gun .. "]") then
+						local tool = gaurdian.Backpack:FindFirstChild("[" .. gun .. "]")
+						if tool then
+							tool.Parent = char
+						end
+					end
+					table.remove(whitelistedItems, #whitelistedItems)
+				end
+
+				-- Now proceed with the knock logic using the FIRST gun in your list
+				--local mainGun = guns[1]
+				local tarChar = target.Character
+				local tarRoot = tarChar and tarChar:FindFirstChild("HumanoidRootPart")
+				local tarHead = tarChar and tarChar:FindFirstChild("Head")
+
+				if tarRoot and tarHead then
+					local viewport = camera.ViewportSize
+					local centerX, centerY = viewport.X/2, viewport.Y/2
+
+					orbitCharacter = true
+					orbitedCharacter = tarChar
+
+					while tarChar.BodyEffects["K.O"].value == false do
+						for _, gun in ipairs(guns) do
+							local tool = char:FindFirstChild("[" .. gun .. "]")
+							if tool then
+								if hasForceField(target) then
+									vanish = true
+								else
+									vanish = false
+									shoot(tool, tarChar)
+									reloadGun(tool)
+								end
+							end
+						end
+						if fixIT then session = false break end
+						task.wait(0.1)
+					end
+
+					gaurdian.CameraMaxZoomDistance = math.huge
+					vim:SendMouseButtonEvent(centerX, centerY, 0, false, game, 0)
+					orbitCharacter = false
+				end
+
+				followPlayer = lastStatFollow
+				vanish = lastStatVanish
+			end
+		end
+
+		local function pickup(tarChar)
+			local bodyEffects = char:FindFirstChild("BodyEffects")
+			local koFlag = bodyEffects and bodyEffects:FindFirstChild("K.O")
+			local grabbed = bodyEffects:FindFirstChild("Grabbed")
+			if grabbed.Value == nil then
+				stompform = true
+				stompedform = tarChar
+
+				while grabbed.Value == nil do
+					task.wait(0.1)
+					vim:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+					task.wait(0.1)
+					vim:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+					if grabbed.Value ~= nil or fixIT then break end
+					task.wait(0.1)
+				end
+
+				stompform = false
+			end
+		end
+
+		local function GunBring(commander, target)
+			if checkPlayer(mainPlayer, target) then
+				clearinv()
+				task.wait()
+				noclip = true
+				local lastStatVanish = vanish
+				local lastStatFollow = followPlayer
+				local session = true
+				followPlayer = false
+				vanish = false
+
+				if not target or not target.Character then return end
+
+				-- Acquire all guns in the guns table
+				for _, gun in ipairs(guns) do
+
+					-- If we don't have the gun, buy it
+					if not CheckForItem("[" .. gun .. "]") then
+
+						-- Buy cheapest gun pad
+						local gunPad = FindGunPad(gun)
+						if gunPad then
+							buyFromPad(gunPad.Name, false)
+							task.wait(0.5)
+						end
+
+						-- Buy ammo 5 times
+						local ammoPad = FindAmmoPad(gun)
+						if ammoPad then
+							for i = 1, 5 do
+								buyFromPad(ammoPad.Name, false)
+								task.wait(0.3)
+							end
+						end
+					end
+
+					-- Equip the gun if we have it
+					local tool = gaurdian.Backpack:FindFirstChild("[" .. gun .. "]")
+					if tool then
+						tool.Parent = char
+					end
+				end
+
+				-- Use the FIRST gun in the list as the main weapon
+				local mainGun = guns[1]
+				local tool = char:FindFirstChild("[" .. mainGun .. "]")
+				if not tool then
+					warn("No weapon available for GunBring")
+					return
+				end
+
+				-- Commander & target references
+				local comChar = commander.Character
+				local comRoot = comChar and comChar:FindFirstChild("HumanoidRootPart")
+
+				local tarChar = target.Character
+				local bodyEffects = tarChar:FindFirstChild("BodyEffects")
+				local currentbodyEffects = char:FindFirstChild("BodyEffects")
+				local koFlag = bodyEffects and bodyEffects:FindFirstChild("K.O")
+				local grabbed = currentbodyEffects:FindFirstChild("Grabbed")
+
+				if koFlag then
+					local viewport = camera.ViewportSize
+					local centerX, centerY = viewport.X/2, viewport.Y/2
+
+					gaurdian.CameraMaxZoomDistance = 0.5
+					orbitCharacter = true
+					orbitedCharacter = tarChar
+
+					while target and target.Character and koFlag.Value == false do
+						for _, gun in ipairs(guns) do
+							local tool = char:FindFirstChild("[" .. gun .. "]")
+							if tool then
+								if hasForceField(target) then
+									vanish = true
+								else
+									vanish = false
+									shoot(tool, tarChar)
+									reloadGun(tool)
+								end
+							end
+						end
+
+
+						if fixIT then session = false break end
+						task.wait(0.1)
+					end
+
+					orbitCharacter = false
+					orbitedCharacter = nil
+					gaurdian.CameraMaxZoomDistance = math.huge
+
+					-- Stomp if not grabbed
+					if grabbed.Value == nil then
+						stompform = true
+						stompedform = tarChar
+
+						while grabbed.Value == nil do
+							task.wait(0.1)
+							vim:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+							task.wait(0.1)
+							vim:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+							if grabbed.Value ~= nil or fixIT or not session then break end
+							task.wait(0.1)
+						end
+
+						stompform = false
+					end
+
+					task.wait(0.5)
+
+					-- Bring to commander
+					if comRoot then
+						root.CFrame = comRoot.CFrame * CFrame.new(0, 0, -5)
+						task.wait(0.2)
+						vim:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+						task.wait(0.1)
+						vim:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+						task.wait(0.5)
+						vanish = true
+						followPlayer = false
+					end
+				end
+			end
+		end
+
+		local function stomp(target)
+			if checkPlayer(mainPlayer, target) then
+				clearinv()
+				task.wait()
+				noclip = true
+				local lastStatVanish = vanish
+				local lastStatFollow = followPlayer
+				local session = true
+				followPlayer = false
+				vanish = false
+
+				if not target then return end
+
+				-- Acquire all guns in the guns table
+				for _, gun in ipairs(guns) do
+
+					-- If we don't have the gun, buy it
+					if not CheckForItem("[" .. gun .. "]") then
+
+						local gunPad = FindGunPad(gun)
+						if gunPad then
+							buyFromPad(gunPad.Name, false)
+							task.wait(0.5)
+						end
+
+						local ammoPad = FindAmmoPad(gun)
+						if ammoPad then
+							for i = 1, 5 do
+								buyFromPad(ammoPad.Name, false)
+								task.wait(0.3)
+							end
+						end
+					end
+
+					local tool = gaurdian.Backpack:FindFirstChild("[" .. gun .. "]")
+					if tool then
+						tool.Parent = char
+					end
+				end
+
+				local mainGun = guns[1]
+				local tool = char:FindFirstChild("[" .. mainGun .. "]")
+				if not tool then
+					warn("No weapon available for stomp()")
+					return
+				end
+
+				-- Target references
+				local tarChar = target.Character
+				local tarRoot = tarChar and tarChar:FindFirstChild("HumanoidRootPart")
+				local tarHead = tarChar and tarChar:FindFirstChild("Head")
+				local tarUpperTorso = tarChar and tarChar:FindFirstChild("UpperTorso")
+
+				if tarRoot and tarHead then
+					local viewport = camera.ViewportSize
+					local centerX, centerY = viewport.X/2, viewport.Y/2
+
+					orbitCharacter = true
+					orbitedCharacter = tarChar
+
+					-- Shoot until KO
+					while tarChar.BodyEffects["K.O"].Value == false do
+						for _, gun in ipairs(guns) do
+							local tool = char:FindFirstChild("[" .. gun .. "]")
+							if tool then
+								if hasForceField(target) then
+									vanish = true
+								else
+									vanish = false
+									shoot(tool, tarChar)
+									reloadGun(tool)
+								end
+							end
+						end
+
+
+						if fixIT then session = false break end
+						task.wait(0.1)
+					end
+					noclip = false
+					-- Stomp until dead
+					while tarChar.BodyEffects["Dead"].Value == false do
+						stompform = true
+						stompedform = tarChar
+						gaurdian.CameraMaxZoomDistance = math.huge
+						ReplicatedStorage.MainEvent:FireServer("Stomp")
+
+
+						if fixIT or not session then break end
+
+						task.wait(0.1)
+					end
+					if currentText then
+						send_message(currentText)
+						task.wait(0.1)
+					end
+					if trashtalk then
+						send_message("FluxStand got YOU!🤡")
+						task.wait()
+						send_message("Get FluxStand g g / MQTHxADujy!")
+					end
+
+					task.wait(0.5)
+					orbitCharacter = false
+
+					-- Move above the body
+					if tarUpperTorso then
+						root.CFrame = tarUpperTorso.CFrame + Vector3.new(0, 7, 0)
+					end
+
+					task.wait(0.5)
+					stompform = false
+				end
+
+				followPlayer = lastStatFollow
+				vanish = lastStatVanish
+			end
+		end
+
+
+		local function KnockBackFunc(commander)
+			local comChar = commander.Character
+			local BodyEffects = comChar:FindFirstChild("BodyEffects")
+			local LastDamager = BodyEffects and BodyEffects:FindFirstChild("LastDamager")
+			local Humanoid = comChar:FindFirstChild("Humanoid")
+
+			-- states
+
+			local lastAura = aura
+			local lastvanish = vanish
+			local lastfollow = followPlayer
+			aura = false
+			vanish = false
+			followPlayer = false
+
+			if Humanoid and LastDamager then
+				local lastHealth = Humanoid.Health
+				local connection
+
+				connection = Humanoid.HealthChanged:Connect(function(newHP)
+					if KnockBack then
+						if newHP < lastHealth then
+							local EnemyCharacter = LastDamager.Value
+							local damagedBy = players:GetPlayerFromCharacter(EnemyCharacter)
+							for _, staffname in ipairs(whitelists) do
+								if damagedBy ~= gaurdian then
+									if damagedBy.Name ~= staffname then
+										local lastPos = root.CFrame
+										knock(damagedBy)
+										task.wait(1)
+										root.CFrame = lastPos
+									end
+								end
+							end
+						end
+						lastHealth = newHP
+					else
+						connection:Disconnect()
+						connection = nil
+					end
+				end)
+			end
+		end
+
+		local function StompKnockBackFunc(commander)
+			local comChar = commander.Character
+			local BodyEffects = comChar:FindFirstChild("BodyEffects")
+			local LastDamager = BodyEffects and BodyEffects:FindFirstChild("LastDamager")
+			local Humanoid = comChar:FindFirstChild("Humanoid")
+
+			-- states
+			local lastAura = aura
+			local lastvanish = vanish
+			local lastfollow = followPlayer
+			aura = false
+			vanish = false
+			followPlayer = false
+
+			if Humanoid and LastDamager then
+				local lastHealth = Humanoid.Health
+				local connection -- store the event connection
+
+				connection = Humanoid.HealthChanged:Connect(function(newHP)
+					if stompKnockBack then
+						if newHP < lastHealth then
+							local EnemyCharacter = LastDamager.Value
+							local damagedBy = players:GetPlayerFromCharacter(EnemyCharacter)
+							for _, staffname in ipairs(whitelists) do
+								if damagedBy ~= gaurdian then
+									if damagedBy.Name ~= staffname then
+										local lastPos = root.CFrame
+										stomp(damagedBy)
+										task.wait(1)
+										root.CFrame = lastPos
+									end
+								end
+							end
+						end
+						lastHealth = newHP
+					else
+						-- KnockBack is false, shut down forever
+						connection:Disconnect()
+						connection = nil
+					end
+				end)
+			end
+		end
+
+		local function PlayerProtectFunc(commander)
+			local comChar = commander.Character
+			local BodyEffects = comChar:FindFirstChild("BodyEffects")
+			local Humanoid = comChar:FindFirstChild("Humanoid")
+			local KO = BodyEffects:FindFirstChild("K.O")
+			local dropped = false
+			
+			noclip = false
+			if comChar and BodyEffects and Humanoid then
+				local connection -- store the event connection
+				connection = KO.Changed:Connect(function()
+					if playerProtect then
+						if KO.Value == true then
+							stompform = true
+							stompedform = comChar
+							task.wait(0.2)
+							vim:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+							task.wait(0.1)
+							vim:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+							task.wait(0.5)
+							stompform = false
+							wait(0.1)
+							root.CFrame = CFrame.new(100,100,100)
+							wait(1)
+							if dropped == false then
+								dropped = true
+								vim:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+								task.wait(0.1)
+								vim:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+								task.wait(0.5)
+								dropped = false
+							end
+						end
+					else
+						connection:Disconnect()
+						connection = nil
+					end
+				end)
+			end
+		end
+
+		local function AuraTargetting()
+			clearinv()
+			task.wait()
+			local connection
+			noclip = true
+
+			connection = run.RenderStepped:Connect(function()
+				if aura then
+
+					-- Acquire all guns in the guns table
+					for _, gun in ipairs(guns) do
+
+						-- If we don't have the gun, buy it
+						if not CheckForItem("[" .. gun .. "]") then
+							local lastAura = aura
+							aura = false
+
+							-- Buy cheapest gun pad
+							local gunPad = FindGunPad(gun)
+							if gunPad then
+								buyFromPad(gunPad.Name, false)
+								task.wait(0.5)
+							end
+
+							-- Buy ammo 5 times
+							local ammoPad = FindAmmoPad(gun)
+							if ammoPad then
+								for i = 1, 5 do
+									buyFromPad(ammoPad.Name, false)
+									task.wait(0.3)
+								end
+							end
+
+							aura = lastAura
+						end
+
+						-- Equip the gun if we have it
+						local tool = gaurdian.Backpack:FindFirstChild("[" .. gun .. "]")
+						if tool then
+							tool.Parent = char
+						end
+					end
+
+					-- Use the FIRST gun in the list as the aura weapon
+					local mainGun = guns[1]
+					local gunTool = char:FindFirstChild("[" .. mainGun .. "]")
+					if not gunTool then return end
+
+					-- Loop through ALL nearby players
+					for _, player in pairs(players:GetPlayers()) do
+						if player ~= gaurdian
+							and not table.find(AuraWhitelists, player.Name)
+							and player.Character
+							and player.Character:FindFirstChild("HumanoidRootPart") and not targetTargets then
+
+							local otherRoot = player.Character.HumanoidRootPart
+							local distance = (otherRoot.Position - root.Position).Magnitude
+
+							if distance <= auraRange then
+								local tarEffect = player.Character:FindFirstChild("BodyEffects")
+								if tarEffect then
+									local koFlag = tarEffect:FindFirstChild("K.O")
+									if koFlag and koFlag.Value == false then
+										if not hasForceField(player) then
+											shoot(gunTool, player.Character)
+											reloadGun(gunTool)
+										end
+									end
+								end
+							end
+						elseif targetTargets and player ~= gaurdian
+							and not table.find(AuraWhitelists, player.Name)
+							and table.find(AuraTargets, player.Name)
+							and player.Character
+							and player.Character:FindFirstChild("HumanoidRootPart") then
+							local otherRoot = player.Character.HumanoidRootPart
+							local distance = (otherRoot.Position - root.Position).Magnitude
+
+							if distance <= auraRange then
+								local tarEffect = player.Character:FindFirstChild("BodyEffects")
+								if tarEffect then
+									local koFlag = tarEffect:FindFirstChild("K.O")
+									if koFlag and koFlag.Value == false then
+										if not hasForceField(player) then
+											shoot(gunTool, player.Character)
+											reloadGun(gunTool)
+										end
+									end
+								end
+							end
+						
+						end
+					end
+
+				else
+					if connection then
+						connection:Disconnect()
+						connection = nil
+					end
+				end
+			end)
+		end
+
+		local function uncuff(commander)
+			clearinv()
+			task.wait()
+			local lastVanish = vanish
+			local lastaura = aura
+			local lastfollow = followPlayer
+			vanish = false
+			aura = false
+			followPlayer = false
+			noclip = false
+
+			local viewport = camera.ViewportSize
+
+			local centerX = viewport.X / 2
+			local centerY = viewport.Y / 2
+
+			local comChar = commander.Character
+			local comRoot = comChar:FindFirstChild("HumanoidRootPart")
+			if not CheckForItem("[Key]") then
+				buyFromPad("[Key] - $141")
+				task.wait(0.5)
+				uncuff(commander)
+			end
+			if gaurdian.Backpack:FindFirstChild("[Key]") then
+				gaurdian.Backpack["[Key]"].Parent = char
+			end
+			root.CFrame = comRoot.CFrame * CFrame.new(0,0,5)
+			gaurdian.CameraMaxZoomDistance = 0.5
+			wait(0.5)
+			camera.CFrame = CFrame.lookAt(camera.CFrame.Position, comRoot.Position)
+			wait(0.5)
+			vim:SendMouseButtonEvent(centerX, centerY, 0, true, game, 0)
+			vim:SendMouseButtonEvent(centerX, centerY, 0, false, game, 0)
+			wait(0.5)
+			gaurdian.CameraMaxZoomDistance = math.huge
+			vanish = lastVanish
+			followPlayer = lastfollow
+			aura = lastaura
+		end
+
+		local function toggleVanish()
+			if vanish == false then
+				vanish = true
+				followPlayer = false
+				followedPlayer = nil
+
+				-- give cleanup loop time to finish
+				task.wait(0.05)
+
+				-- Create attachments
+				local VoidAtt = workspace:FindFirstChild("VoidAtt") or Instance.new("Attachment", workspace)
+				VoidAtt.Name = "VoidAtt"
+
+				local atFollower = root:FindFirstChild("FollowAT") or Instance.new("Attachment", root)
+				atFollower.Name = "FollowAT"
+
+				-- Offset
+				VoidAtt.Position = Vector3.new(99999, -499, 99999)
+
+				-- Create AlignPosition
+				local alignPos = Instance.new("AlignPosition")
+				alignPos.Attachment0 = atFollower
+				alignPos.Attachment1 = VoidAtt
+				alignPos.MaxForce = 1e9
+				alignPos.Responsiveness = 25
+				alignPos.RigidityEnabled = false
+				alignPos.Parent = root
+
+				-- Create AlignOrientation
+				local alignOri = Instance.new("AlignOrientation")
+				alignOri.Attachment0 = atFollower
+				alignOri.Attachment1 = VoidAtt
+				alignOri.MaxTorque = 1e9
+				alignOri.Responsiveness = 25
+				alignOri.RigidityEnabled = false
+				alignOri.Parent = root
+
+				-- SINGLE cleanup loop (no duplicates)
+				task.spawn(function()
+					while true do
+						if fixIT or followPlayer or not vanish then
+							if alignPos then alignPos:Destroy() end
+							if alignOri then alignOri:Destroy() end
+
+							-- Set position to a far place, but still reset movement to prevent glitches
+							root.CFrame = CFrame.new(Vector3.new(100, 100, 100)) 
+							root.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+							root.Anchored = true
+							task.wait(0.1) -- give some time for the update to take effect
+							root.Anchored = false
+							break
+						end
+						task.wait(0.05)
+					end
+				end)
+			else
+				vanish = false
+				-- Ensure that vanish returns everything to normal
+				if root:FindFirstChild("FollowAT") then
+					root:FindFirstChild("FollowAT"):Destroy()
+				end
+				if workspace:FindFirstChild("VoidAtt") then
+					workspace:FindFirstChild("VoidAtt"):Destroy()
+				end
+
+				-- Disable AlignPosition and AlignOrientation when unvanishing
+				if root:FindFirstChild("AlignPosition") then
+					root:FindFirstChild("AlignPosition"):Destroy()
+				end
+				if root:FindFirstChild("AlignOrientation") then
+					root:FindFirstChild("AlignOrientation"):Destroy()
+				end
+
+				-- Reset velocity and position
+				root.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+				root.Anchored = true
+				task.wait()
+				root.Anchored = false
+			end
+		end
+
+
+		local function sky(target)
+			clearinv()
+			task.wait()
+			local cmdr2 = players:FindFirstChild(main_username)
+			if not checkPlayer(cmdr2, target) then return end
+			if not target or not target.Character then return end
+
+			local lastPos = root.CFrame
+			local tarChar = target.Character
+			local tarBodyEffect = tarChar:FindFirstChild("BodyEffects")
+			local bodyEffects = char:FindFirstChild("BodyEffects")
+			local grabbed = bodyEffects:FindFirstChild("Grabbed")
+			local KO = tarBodyEffect:FindFirstChild("K.O")
+
+			-- Acquire all guns in the guns table
+			for _, gun in ipairs(guns) do
+
+				-- If we don't have the gun, buy it
+				if not CheckForItem("[" .. gun .. "]") then
+
+					-- Buy cheapest gun pad
+					local gunPad = FindGunPad(gun)
+					if gunPad then
+						buyFromPad(gunPad.Name, false)
+						task.wait(0.5)
+					end
+
+					-- Buy ammo 5 times
+					local ammoPad = FindAmmoPad(gun)
+					if ammoPad then
+						for i = 1, 5 do
+							buyFromPad(ammoPad.Name, false)
+							task.wait(0.3)
+						end
+					end
+				end
+
+				-- Equip the gun if we have it
+				local tool = gaurdian.Backpack:FindFirstChild("[" .. gun .. "]")
+				if tool then
+					tool.Parent = char
+				end
+			end
+
+			-- Use the FIRST gun in the list as the sky weapon
+			local mainGun = guns[1]
+			local gunTool = char:FindFirstChild("[" .. mainGun .. "]")
+			if not gunTool then
+				warn("No weapon available for sky()")
+				return
+			end
+
+			-- Shoot until KO
+			while KO.Value == false and target do
+				if hasForceField(target) then
+					vanish = true
+				else
+					vanish = false
+					shoot(gunTool, tarChar)
+					reloadGun(gunTool)
+				end
+
+				if KO.Value == false or not target or fixIT then
+					break
+				end
+
+				task.wait(0.1)
+			end
+
+			-- Grab → sky → drop
+			if grabbed.Value == nil then
+				stompform = true
+				stompedform = tarChar
+
+				while grabbed.Value == nil do
+					task.wait(0.1)
+					vim:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+					task.wait(0.1)
+					vim:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+
+					if grabbed.Value ~= nil or fixIT then
+						break
+					end
+
+					task.wait(0.1)
+				end
+
+				stompform = false
+				task.wait(0.5)
+
+				-- SKY YEET
+				root.CFrame = CFrame.new(0, 1000000, 1000000)
+				task.wait(0.5)
+
+				-- Drop
+				vim:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+				task.wait(0.1)
+				vim:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+
+				task.wait(0.5)
+				root.CFrame = lastPos
+			end
+		end
+
+		local function fireclickdetectorbit(clickDetector)
+			if clickDetector and clickDetector.Parent:IsA("BasePart") then
+				local viewport = camera.ViewportSize
+				local centerX, centerY = viewport.X/2, viewport.Y/2
+				local cParent = clickDetector.Parent
+				if cParent then
+					gaurdian.CameraMaxZoomDistance = 0.5
+					camera.CFrame = CFrame.lookAt(camera.CFrame.Position, cParent.Position)
+					task.wait(1.5)
+					vim:SendMouseButtonEvent(centerX, centerY, 0, true, game, 0)
+					vim:SendMouseButtonEvent(centerX, centerY, 0, false, game, 0)
+					gaurdian.CameraMaxZoomDistance = math.huge
+				end
+			end
+		end
+
+		local function scanForDHC()
+			local lastPos = root.CFrame
+			local foundDrop = false
+			local Drops = ignored:FindFirstChild("Drop")
+			for _, moneyDrop in pairs(Drops:GetChildren()) do
+				if moneyDrop then
+					if moneyDrop.Name == "MoneyDrop" then
+						foundDrop = true
+						local cd = moneyDrop:FindFirstChild("ClickDetector")
+						
+							
+							for _, obj in pairs(Drop:GetChildren()) do
+								if obj:IsA("BasePart") then
+									local distance = (obj.Position - root.Position).Magnitude
+									if distance <= 12 then
+										local cd = obj:FindFirstChild("ClickDetector")
+
+										if cd then
+											if not getgenv().xeno_user then
+												fireclickdetector(cd)
+												task.wait()
+											else
+												fireclickdetectorbit(cd)
+											end
+										end
+									end
+								end
+								task.wait(1)
+							end
+					end
+				end
+			end
+			if foundDrop then
+				root.CFrame = lastPos
+			end
+		end
+
+		local function bag(target)
+			if not checkPlayer(mainPlayer, target) then return end
+			local lastPos = root.CFrame
+			local tool
+			for _, obj in pairs(char:GetChildren()) do
+				if obj then
+					if obj:IsA("Tool") then
+						obj.Parent = gaurdian.Backpack
+					end
+				end
+			end
+			if not CheckForItem("[BrownBag]") then
+				buyFromPad("[BrownBag] - $28")
+				task.wait(1)
+				bag(target)
+			end
+			if gaurdian.Backpack:FindFirstChild("[BrownBag]") then
+				local bag = gaurdian.Backpack:FindFirstChild("[BrownBag]")
+				bag.Parent = char
+			end
+			tool = char:FindFirstChild("[BrownBag]")
+			behindTarget = target.Character
+			behindBool = true
+			
+			tool:Activate()
+			
+			task.wait(1)
+			behindBool = false
+			task.wait(0.5)
+			root.CFrame = lastPos
+		end
+
+		local function toggleMask()
+			clearinv()
+			task.wait()
+			local bodyEffects = char:FindFirstChild("BodyEffects")
+			local maskEffect = bodyEffects:FindFirstChild("Mask") -- StringValue
+
+			-- Always detect maskPad + maskName first
+			local maskPad = nil
+			local maskName = nil
+
+			for _, pad in pairs(Shop:GetChildren()) do
+				if string.find(pad.Name:lower(), mask:lower()) then
+					maskPad = pad
+					maskName = string.match(pad.Name, "%b[]")
+					break
+				end
+			end
+
+			if not maskPad or not maskName then
+				warn("Mask pad not found for:", mask)
+				return
+			end
+
+			if not char:FindFirstChild("In-gameMask") then
+
+				if CheckForItem("[Mask]") then
+					-- Equip from backpack
+					local tool = gaurdian.Backpack:FindFirstChild("[Mask]")
+					if tool then tool.Parent = char end
+
+					-- Activate mask
+					local equipped = char:FindFirstChild("[Mask]")
+					if equipped then equipped:Activate() end
+					equipped.Parent = gaurdian.Backpack
+				else
+					buyFromPad(maskPad.Name, true)
+					task.wait(1)
+					toggleMask()
+				end
+
+			else
+
+				if CheckForItem("[Mask]") then
+					local tool = gaurdian.Backpack:FindFirstChild("[Mask]")
+					if tool then tool.Parent = char end
+
+					local equipped = char:FindFirstChild("[Mask]")
+					if equipped then equipped:Activate() end
+					equipped.Parent = gaurdian.Backpack
+				else
+					buyFromPad(maskPad.Name, true)
+					task.wait(1)
+					toggleMask()
+				end
+			end
+		end
+
+		local function Skinnyfunc()
+			vanish = false
+			followPlayer = false
+
+			while skinny do
+				if not CheckForItem("[Lettuce]") then
+					buyFromPad("[Lettuce] - $6")
+				end
+				if gaurdian.Backpack:FindFirstChild("[Lettuce]") then
+					local let = gaurdian.Backpack:FindFirstChild("[Lettuce]")
+					let.Parent = char
+				end
+				local equiped = char:FindFirstChild("[Lettuce]")
+				if equiped then
+					equiped:Activate()
+				end
+				if not skinny or fixIT then
+					break
+				end
+				task.wait(0.1)
+			end
+		end
+
+		local function MusclesFunc()
+			vanish = false
+			followPlayer = false
+
+			while muscles do
+				if not CheckForItem("[HeavyWeights]") then
+					buyFromPad("[HeavyWeights] - $281")
+				end
+				if gaurdian.Backpack:FindFirstChild("[HeavyWeights]") then
+					local let = gaurdian.Backpack:FindFirstChild("[HeavyWeights]")
+					let.Parent = char
+				end
+				local equiped = char:FindFirstChild("[HeavyWeights]")
+				if equiped then
+					equiped:Activate()
+				end
+				if not muscles or fixIT then
+					break
+				end
+				task.wait(0.1)
+			end
+		end
+		
+		local function flame(target)
+			clearinv()
+			if not checkPlayer(mainPlayer, target) then return end
+			if not target or not target.Character then return end
+
+			local viewport = camera.ViewportSize
+			local centerX, centerY = viewport.X / 2, viewport.Y / 2
+
+			local tarChar = target.Character
+			local tarEffects = tarChar:FindFirstChild("BodyEffects")
+			local KO = tarEffects and tarEffects:FindFirstChild("K.O")
+
+			-- Ensure we have the flamethrower
+			if not CheckForItem("[Flamethrower]") then
+				buyFromPad("[Flamethrower] - $10130")
+				task.wait(0.5)
+				buyFromPad("140 [Flamethrower] - $1126", false, 3)
+			end
+
+			-- Move flamethrower to character if in backpack
+			local flamethrower
+			if gaurdian.Backpack:FindFirstChild("[Flamethrower]") then
+				flamethrower = gaurdian.Backpack:FindFirstChild("[Flamethrower]")
+				flamethrower.Parent = char
+			else
+				flamethrower = char:FindFirstChild("[Flamethrower]")
+			end
+
+			-- Attack loop
+			if KO then
+				--vim:SendMouseButtonEvent(centerX, centerY, 0, true, game, 0)
+				while KO.Value == false do
+					rollOnTargetPlayer = tarChar
+
+					if hasForceField(target) then
+						rollOnTarget = false
+					else
+						if vanish then
+							toggleVanish()
+						end
+						busyAnim = true
+						track:Stop()
+						rollOnTarget = true
+						flamethrower:Activate()
+						reloadGun(flamethrower)
+					end
+
+					if fixIT or not target or not target.Character then
+						flamethrower:Deactivate()
+						busyAnim = false
+						track:Play()
+						rollOnTargetPlayer = nil
+						rollOnTarget = false
+						break
+					end
+					task.wait(0.1)
+				end
+				flamethrower:Deactivate()
+				busyAnim = false
+				track:Play()
+				rollOnTargetPlayer = nil
+				rollOnTarget = false
+				--vim:SendMouseButtonEvent(centerX, centerY, 0, false, game, 0)
+			end
+		end
+
+		-- command
+
+		local BodyEffects = char:FindFirstChild("BodyEffects")
+		local Armor = BodyEffects:FindFirstChild("Armor")
+		local LastDamager = BodyEffects and BodyEffects:FindFirstChild("LastDamager")
+		if humanoid and LastDamager then
+			local lastHealth = humanoid.Health
+
+			humanoid.HealthChanged:Connect(function(newHP)
+				if newHP < lastHealth then
+					local EnemyCharacter = LastDamager.Value
+					local damagedBy = players:GetPlayerFromCharacter(EnemyCharacter)
+					for _, staffname in ipairs(whitelists) do
+						if damagedBy ~= gaurdian then
+							if damagedBy.Name ~= staffname then
+								if standDFMode == "stomp" then
+									stomp(damagedBy)
+								elseif standDFMode == "knock" then
+									knock(damagedBy)
+								end
+							end
+						end
+					end
+				end
+				lastHealth = newHP
+
+			end)
+			local lastArmor = tonumber(Armor.Value)
+			Armor:GetPropertyChangedSignal("Value"):Connect(function()
+				local EnemyCharacter = LastDamager.Value
+				local damagedBy = players:GetPlayerFromCharacter(EnemyCharacter)
+				local newValue = tonumber(Armor.Value)
+				if newValue < lastArmor then
+					for _, staffname in ipairs(whitelists) do
+						if damagedBy ~= gaurdian then
+							if damagedBy.Name ~= staffname then
+								if standDFMode == "stomp" then
+									stomp(damagedBy)
+								elseif standDFMode == "knock" then
+									knock(damagedBy)
+								end
+							end
+						end
+					end
+				end
+				lastArmor = newValue
+			end)
+		end
+
+		if mainPlayer and checkPlayer(mainPlayer, gaurdian) then
+			local cmds = {}
+
+			for cmdName, funcName in pairs(commands) do
+				cmds[cmdName] = _G[funcName]
+			end
+
+			mainPlayer.Chatted:Connect(function(msg)
+				local cmd = msg:lower()
+				for prefixKey, prefixValue in pairs(prefixs) do
+					if cmd:sub(1, #prefixValue) == prefixValue then
+						local commandName = cmd:sub(#prefixValue+1)
+						if cmds[commandName] then
+							cmds[commandName]()
+						end
+					end
+				end
+			end)
+		end
+	end
+end
+
+if getgenv().stats == "v1.6 join https://discord.gg/MQTHxADujy our discord server to get latest version!" then
+	start()
+else
+	game.Players.LocalPlayer:Kick("Outdated FluxStand!\nJoin: https://discord.gg/MQTHxADujy")
+end
